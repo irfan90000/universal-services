@@ -1,0 +1,32 @@
+<?php
+
+namespace Database\Factories;
+
+use App\Models\Customer;
+use App\Models\MoneyTransfer;
+use App\Models\Pin;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+class PinFactory extends Factory
+{
+    /**
+     * The name of the factory's corresponding model.
+     *
+     * @var string
+     */
+    protected $model = Pin::class;
+
+    /**
+     * Define the model's default state.
+     *
+     * @return array
+     */
+    public function definition()
+    {
+        return [
+            'cust_id' => Customer::factory()->create(),
+            'tran_id' => MoneyTransfer::factory()->create(),
+            'pin' => $this->faker->title
+        ];
+    }
+}

@@ -1,0 +1,19 @@
+
+options:
+  docker: true
+
+pipelines:
+  branches:
+    develop:
+      - step:
+          caches:
+            - docker
+          script:
+            - pipe: atlassian/ssh-run:0.2.2
+              variables:
+                SSH_USER: $DEVELOP_USERNAME
+                SERVER: $DEVELOP_HOST
+                COMMAND: >
+                  cd us2 && git checkout -- . && git pull && chmod +x deployment.sh && ./deployment.sh
+          services:
+            - docker
